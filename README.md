@@ -1,5 +1,7 @@
 # Back-office agent
 
+![Tests](https://github.com/EhsanRez93/back_office_agent/actions/workflows/tests.yml/badge.svg)
+
 An AI agent that handles refund emails for a small online shop.
 ![The agent asks a human to approve a refund](screenshot.png)
 
