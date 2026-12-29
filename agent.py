@@ -11,10 +11,10 @@ def review_email(email):
     info = read_email(email)
 
     if info.request_type == "other":
-        return "Forward to a human:genral question.", None
+        return "Forward to a human: genral question.", None
 
     if info.order_id is None or not number_is_in_email(info.order_id, email):
-        return "Ask the customer for the order number,", None
+        return "Ask the customer for the order number.", None
 
     order = find_order(info.order_id)
     if order is None:
@@ -28,11 +28,11 @@ def review_email(email):
         return message, None
 
     if order["days_since_delivery"] > 14:
-        message = "Refunded refused: more than 14 days since delivery."
+        message = "Refund refused: more than 14 days since delivery."
         save_decision(order["order_id"], message)
         return message, None
 
-    return "This message needs your approval.", order
+    return "This refund needs your approval.", order
 
 if __name__ == "__main__":
     print(review_email("What are your opening hours?"))
