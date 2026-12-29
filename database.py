@@ -70,7 +70,7 @@ def show_decisions():
 
 def already_refunded(order_id):
     conn = sqlite3.connect(DB_FILE)
-    conn.execute("CREATE TABLE IF NOT EXISTS decisions (time TEXT, order_id INTEGER, decition TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS decisions (time TEXT, order_id INTEGER, decision TEXT)")
     row = conn.execute(
         "SELECT * FROM decisions WHERE order_id = ? AND decision like '%approved%'",
         (order_id,),  

@@ -26,7 +26,7 @@ def handle_email(email):
     info = read_email(email)
 
     if info.order_id is None or not number_is_in_email(info.order_id, email):
-        return "Ask the customer fyor the order number."
+        return "Ask the customer for the order number."
 
     order = find_order(info.order_id)
     if order is None:
