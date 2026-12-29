@@ -17,7 +17,10 @@ An AI agent that handles refund emails for a small online shop.
 | First 10 emails, improved instructions | 9/10 |
 | 10 new emails, never used for tuning | 10/10 |
 
-Known weak spot: it missed the order number in a thank-you email.
+Known weak spot: 
+## Known limits
+- It missed the order number in a thank-you email.
+- It does not check that the sender really owns the order.
 Run the tests with `python evaluate.py`.
 
 ## Run it
