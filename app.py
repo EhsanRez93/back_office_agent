@@ -3,7 +3,7 @@ import streamlit as st
 from agent import review_email
 from database import save_decision
 
-st.title("Back-office agent")
+st.title("Back office agent")
 
 email = st.text_area("Customer email")
 

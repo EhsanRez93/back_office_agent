@@ -23,7 +23,7 @@ def review_email(email):
     if info.request_type == "order_status":
         return f"Our records say order {order['order_id']} was delivered {order['days_since_delivery']} days ago. If the customer did not get it, forward to a human.", None
     if already_refunded(order["order_id"]):
-        message = "Refunded refused: this order was already refunded."
+        message = "Refund refused: this order was already refunded."
         save_decision(order["order_id"], message)
         return message, None
 
