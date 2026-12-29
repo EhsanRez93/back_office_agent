@@ -14,6 +14,13 @@ class EmailInfo(BaseModel):
 
 INSTRUCTIONS = """You read customer emails for an online shop.
 Fill in the form using only facts from the email.
+
+Choose request_type like this:
+- refund: the customer wants money back.
+- order_status: the customer asks where an order is or when it will arrive.
+- other: everything else, such as thanks, complaints or general questions about the shop.
+
+If the customer does not ask about a delivery or a refund, choose other.
 If there is no order number, set order_id to null.
 Write the reason in a few words."""
 
