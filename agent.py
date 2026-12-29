@@ -7,44 +7,35 @@ def number_is_in_email(order_id, email):
     numbers = re.findall(r"\d+", email)
     return str(order_id) in numbers
 
-def ask_boss(order):
-    print(f"{order['customer']} wants {order['price']} EUR back for: {order['product']}")
-    answer = input("Approve? (y/n): ")
-
-    if answer.strip().lower() == "y":
-        return f"Refund of {order['price']} EUR approved."
-    return "Refund rejected by the boss."
-
-def check_refund(order):
-    if already_refunded(order["order_id"]):
-        return "Refund refused: this order was already refunded."
-    if order["days_since_delivery"] <= 14:
-        return ask_boss(order)
-    return "Refund refused: more than 14 days since delivery."
-
-def handle_email(email):
+def review_email(email):
     info = read_email(email)
 
     if info.request_type == "other":
-        return "Forward to a human: general question."
+        return "Forward to a human:genral question.", None
 
     if info.order_id is None or not number_is_in_email(info.order_id, email):
-        return "Ask the customer for the order number."
+        return "Ask the customer for the order number,", None
 
     order = find_order(info.order_id)
     if order is None:
-        return f"Order {info.order_id} does not exist."
+        return f"Order {info.order_id} does not exist.", None
 
-    if info.request_type == "refund":
-        result = check_refund(order)
-        save_decision(order["order_id"], result)
-        return result
+    if info.request_type == "order_status":
+        return f"Our records say order {order['order_id']} was delivered {order['days_since_delivery']} days ago. If the customer did not get it, forward to a human.", None
+    if already_refunded(order["order_id"]):
+        message = "Refunded refused: this order was already refunded."
+        save_decision(order["order_id"], message)
+        return message, None
 
-    return f"{info.request_type}: {order}"
+    if order["days_since_delivery"] > 14:
+        message = "Refunded refused: more than 14 days since delivery."
+        save_decision(order["order_id"], message)
+        return message, None
+
+    return "This message needs your approval.", order
 
 if __name__ == "__main__":
-    print(handle_email("What are your opening hours?"))
-    print(handle_email("I want a refund, my cup is broken."))
-    print(handle_email("My order 1050 is broken. I want my money back."))
+    print(review_email("What are your opening hours?"))
+    print(review_email("My order 1046 is broken. I want my money back."))
     print("--- All decisions ---")
     show_decisions()
