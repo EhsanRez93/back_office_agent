@@ -22,6 +22,7 @@ Known weak spot:
 - It missed the order number in a thank-you email.
 - It does not check that the sender really owns the order.
 Run the tests with `python evaluate.py`.
+The refund rules have their own automatic tests, which don't need the AI: `python -m pytest`
 
 ## Run it
 1. Install Ollama and run `ollama pull llama3.2`
