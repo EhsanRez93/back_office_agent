@@ -25,6 +25,9 @@ def check_refund(order):
 def handle_email(email):
     info = read_email(email)
 
+    if info.request_type == "other":
+        return "Forward to a human: general question."
+
     if info.order_id is None or not number_is_in_email(info.order_id, email):
         return "Ask the customer for the order number."
 
@@ -40,7 +43,8 @@ def handle_email(email):
     return f"{info.request_type}: {order}"
 
 if __name__ == "__main__":
-    print(handle_email("My order 1042 arrived broken. I want my money back."))
+    print(handle_email("What are your opening hours?"))
+    print(handle_email("I want a refund, my cup is broken."))
+    print(handle_email("My order 1050 is broken. I want my money back."))
     print("--- All decisions ---")
     show_decisions()
-
