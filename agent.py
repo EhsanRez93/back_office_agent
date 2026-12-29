@@ -11,7 +11,7 @@ def review_email(email):
     info = read_email(email)
 
     if info.request_type == "other":
-        return "Forward to a human: genral question.", None
+        return "Forward to a human: general question.", None
 
     if info.order_id is None or not number_is_in_email(info.order_id, email):
         return "Ask the customer for the order number.", None
