@@ -1,4 +1,5 @@
-from reader import read_email
+import time
+from reader import MODEL, read_email
 
 TESTS = [
     ("My order 1042 arrived broken. I want my money back.", "refund", 1042),
@@ -27,6 +28,8 @@ correct = 0
 
 for email, expected_type, expected_id in TESTS:
     info = read_email(email)
+    if MODEL != "llama3.2":
+        time.sleep(7)
 
     if info.request_type == expected_type and info.order_id == expected_id:
         correct += 1
@@ -36,4 +39,5 @@ for email, expected_type, expected_id in TESTS:
         print("        expected:", expected_type, expected_id)
         print("        got:     ", info.request_type, info.order_id)
 
+print("Model:", MODEL)
 print(f"Score: {correct}/{len(TESTS)}")

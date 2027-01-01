@@ -1,11 +1,18 @@
+import os
 from typing import Literal, Optional
 
+from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel
 
-client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
-MODEL = "llama3.2"
+load_dotenv()
 
+if os.getenv("GROQ_API_KEY"):
+    client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.getenv("GROQ_API_KEY"))
+    MODEL = "openai/gpt-oss-20b"
+else:
+    client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+    MODEL = "llama3.2"
 
 class EmailInfo(BaseModel):
     request_type: Literal["refund", "order_status", "other"]

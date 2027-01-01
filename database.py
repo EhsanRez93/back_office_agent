@@ -61,7 +61,12 @@ def save_decision(order_id, status, decision):
     conn.commit()
     conn.close()
 
-
+def delete_decisions():
+    conn = sqlite3.connect(DB_FILE)
+    conn.execute("DELETE FROM decisions")
+    conn.commit()
+    conn.close()
+    
 def show_decisions():
     conn = sqlite3.connect(DB_FILE)
     for row in conn.execute("SELECT * FROM decisions"):
