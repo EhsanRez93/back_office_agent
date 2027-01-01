@@ -39,7 +39,7 @@ def test_day_15_is_refused(monkeypatch):
 def test_second_refund_is_refused(monkeypatch):
     pretend_ai_reads(monkeypatch, "refund", 1)
     pretend_order(monkeypatch, days=3)
-    database.save_decision(1, "Refund of 10.0 EUR approved.")
+    database.save_decision(1, "approved", "Money sent back.")
     message, order = agent.review_email("Refund order 1")
     assert order is None
     assert "already refunded" in message

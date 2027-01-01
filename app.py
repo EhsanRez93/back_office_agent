@@ -20,13 +20,13 @@ if "message" in st.session_state:
         st.write(f"**{order['customer']}** wants **{order['price']} EUR** back for: {order['product']}")
 
         if st.button("Approve"):
-            save_decision(order["order_id"], f"Refund of {order['price']} EUR approved.")
+            save_decision(order["order_id"], "approved", f"Refund of {order['price']} EUR approved.")
             st.session_state.message = "Refund approved."
             st.session_state.order = None
             st.rerun()
 
         if st.button("Reject"):
-            save_decision(order["order_id"], "Refund rejected by the boss.")
+            save_decision(order["order_id"], "rejected", "Refund rejected by the boss.")
             st.session_state.message = "Refund rejected."
             st.session_state.order = None
             st.rerun()

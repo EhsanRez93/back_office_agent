@@ -24,12 +24,12 @@ def review_email(email):
         return f"Our records say order {order['order_id']} was delivered {order['days_since_delivery']} days ago. If the customer did not get it, forward to a human.", None
     if already_refunded(order["order_id"]):
         message = "Refund refused: this order was already refunded."
-        save_decision(order["order_id"], message)
+        save_decision(order["order_id"], "refused", message)
         return message, None
 
     if order["days_since_delivery"] > 14:
         message = "Refund refused: more than 14 days since delivery."
-        save_decision(order["order_id"], message)
+        save_decision(order["order_id"], "refused", message)
         return message, None
 
     return "This refund needs your approval.", order

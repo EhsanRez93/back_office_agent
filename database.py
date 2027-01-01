@@ -7,13 +7,14 @@ def create_database():
     conn.execute("DROP TABLE IF EXISTS orders")
     conn.execute("""
         CREATE TABLE orders (
-            order_id INIGER PRIMARY KEY,
+            order_id INTEGER PRIMARY KEY,
             customer TEXT,
             product TEXT,
             price REAL,
             days_since_delivery INTEGER
         )
     """)
+    conn.execute("CREATE TABLE IF NOT EXISTS decisions (time TEXT, order_id INTEGER, status TEXT, decision TEXT)")
     orders = [
         (1041, "Anaa", "Headphones", 60.0, 20),
         (1042, "Peter", "Coffee Mug", 45.0, 3),
@@ -53,11 +54,10 @@ def find_orders_by_customer(name):
 
     return [dict(row) for row in rows]
 
-def save_decision(order_id, decision):
+def save_decision(order_id, status, decision):
     conn = sqlite3.connect(DB_FILE)
-    conn.execute("CREATE TABLE IF NOT EXISTS decisions (time TEXT, order_id INTEGER, decision TEXT)")
     now = datetime.now().isoformat(timespec="seconds")
-    conn.execute("INSERT INTO decisions VALUES (?, ?, ?)", (now, order_id, decision))
+    conn.execute("INSERT INTO decisions VALUES (?, ?, ?, ?)", (now, order_id, status, decision))
     conn.commit()
     conn.close()
 
@@ -70,9 +70,8 @@ def show_decisions():
 
 def already_refunded(order_id):
     conn = sqlite3.connect(DB_FILE)
-    conn.execute("CREATE TABLE IF NOT EXISTS decisions (time TEXT, order_id INTEGER, decision TEXT)")
     row = conn.execute(
-        "SELECT * FROM decisions WHERE order_id = ? AND decision like '%approved%'",
+        "SELECT * FROM decisions WHERE order_id = ? AND status = 'approved'",
         (order_id,),  
     ).fetchone()
     conn.close()
